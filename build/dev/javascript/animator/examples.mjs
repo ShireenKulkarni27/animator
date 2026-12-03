@@ -21,7 +21,13 @@ export const all = /* @__PURE__ */ listPrepend(
           "tree",
           "fn draw(shape_slider: Int) -> List(Path) {\n  let depth = 4 + shape_slider / 20\n  branch(Point(0, 420), Point(0, -220), 0, depth)\n}\n\nfn branch(p: Point, d: Point, level: Int, depth: Int) -> List(Path) {\n  case level == depth {\n    True -> []\n    False -> {\n      let q = Point(p.x + d.x, p.y + d.y)\n      let left = Point({ d.x - d.y } / 2, { d.y + d.x } / 2)\n      let right = Point({ d.x + d.y } / 2, { d.y - d.x } / 2)\n      [\n        Path(Line(p, q), level * 4, level * 4 + 4, depth - level),\n        ..list.append(\n          branch(q, left, level + 1, depth),\n          branch(q, right, level + 1, depth),\n        )\n      ]\n    }\n  }\n}\n",
         ],
-        $List$Empty$const,
+        listPrepend(
+          [
+            "lotus_mandala",
+            "fn draw(shape_slider: Int) -> List(Path) {\n  let petals = 8 + shape_slider / 12\n  lotus(0, petals)\n}\n\nfn lotus(i: Int, n: Int) -> List(Path) {\n  case i == n {\n    True -> []\n    False -> {\n      let x = i * 36\n      let y = 80 + i * 14\n      [\n        Path(Line(Point(0, 0), Point(x, y)), i * 2, i * 2 + 8, 3),\n        Path(Line(Point(x, y), Point(x / 2, y + 80)), i * 2 + 2, i * 2 + 10, 2),\n        Path(Line(Point(x / 2, y + 80), Point(0, y + 30)), i * 2 + 4, i * 2 + 12, 2),\n        ..lotus(i + 1, n)\n      ]\n    }\n  }\n}\n",
+          ],
+          $List$Empty$const,
+        ),
       ),
     ),
   ),

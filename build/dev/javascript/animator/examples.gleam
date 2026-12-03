@@ -93,4 +93,28 @@ fn branch(p: Point, d: Point, level: Int, depth: Int) -> List(Path) {
 }
 ",
   ),
+  #(
+    "lotus_mandala",
+    "fn draw(shape_slider: Int) -> List(Path) {
+  let petals = 8 + shape_slider / 12
+  lotus(0, petals)
+}
+
+fn lotus(i: Int, n: Int) -> List(Path) {
+  case i == n {
+    True -> []
+    False -> {
+      let x = i * 36
+      let y = 80 + i * 14
+      [
+        Path(Line(Point(0, 0), Point(x, y)), i * 2, i * 2 + 8, 3),
+        Path(Line(Point(x, y), Point(x / 2, y + 80)), i * 2 + 2, i * 2 + 10, 2),
+        Path(Line(Point(x / 2, y + 80), Point(0, y + 30)), i * 2 + 4, i * 2 + 12, 2),
+        ..lotus(i + 1, n)
+      ]
+    }
+  }
+}
+",
+  ),
 ]
